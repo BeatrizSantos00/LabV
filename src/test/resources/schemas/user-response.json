@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["id", "name", "registrationNumber", "email", "profile", "userStatus", "cnhTypes"],
+  "properties": {
+    "id": { "type": "integer" },
+    "name": { "type": "string" },
+    "registrationNumber": { "type": "string" },
+    "email": { "type": "string" },
+    "profile": { "enum": ["ADMIN", "TECNICO"] },
+    "userStatus": { "enum": ["DISPONIVEL", "EM_CAMPO", "DESLIGADO"] },
+    "cnhTypes": {
+      "type": "array",
+      "items": { "enum": ["A", "B", "C", "D", "E"] }
+    }
+  }
+}

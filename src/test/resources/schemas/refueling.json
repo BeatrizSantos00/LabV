@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["id", "dateTime", "currentKm", "liters", "totalValue", "fuelType", "receiptNumber", "stateObservation", "user", "vehicle", "city", "serviceOrder"],
+  "properties": {
+    "id": { "type": "integer" },
+    "dateTime": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?$" },
+    "currentKm": { "type": ["number", "null"] },
+    "liters": { "type": "number" },
+    "totalValue": { "type": "number" },
+    "fuelType": { "type": ["string", "null"] },
+    "receiptNumber": { "type": "string" },
+    "stateObservation": { "type": ["string", "null"] },
+    "user": {
+      "type": "object",
+      "required": ["id", "name", "email"]
+    },
+    "vehicle": {
+      "type": "object",
+      "required": ["id", "prefix", "vehicleStatus"]
+    },
+    "city": {
+      "type": "object",
+      "required": ["id", "name", "uf"]
+    },
+    "serviceOrder": { "type": ["object", "null"] }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["id", "serviceType", "destinationLocation", "justification", "requester", "departureKm", "arrivalKm", "departureDate", "returnDate", "user", "vehicle"],
+  "properties": {
+    "id": { "type": "integer" },
+    "serviceType": {
+      "enum": ["ADMINISTRATIVO", "AUDITORIA", "ENSAIO", "FISCALIZACAO", "INSPECAO", "INSPETORIA", "JURIDICO", "OFICINA", "SUPERVISAO", "TRANSLADO", "VERIFICACAO"]
+    },
+    "destinationLocation": { "type": ["string", "null"] },
+    "justification": { "type": ["string", "null"] },
+    "requester": { "type": ["string", "null"] },
+    "departureKm": { "type": "number" },
+    "arrivalKm": { "type": ["number", "null"] },
+    "departureDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?$" },
+    "returnDate": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?$" },
+    "user": {
+      "type": "object",
+      "required": ["id", "name", "email", "profile", "userStatus"]
+    },
+    "vehicle": {
+      "type": "object",
+      "required": ["id", "prefix", "vehicleStatus", "model"]
+    }
+  }
+}

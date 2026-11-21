@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["data"],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": ["metrics", "vehicleKm", "todayActivities"],
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "required": ["activeVehicles", "totalVehicles", "techniciansInField", "averageConsum", "todayExpense"],
+          "properties": {
+            "activeVehicles": { "type": "integer" },
+            "totalVehicles": { "type": "integer" },
+            "techniciansInField": { "type": "integer" },
+            "averageConsum": { "type": "number" },
+            "todayExpense": { "type": "number" }
+          }
+        },
+        "vehicleKm": { "type": "array" },
+        "todayActivities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "vehiclePrefix", "technicianName", "description", "status", "statusColor"],
+            "properties": {
+              "id": { "type": "integer" },
+              "type": { "type": "string" },
+              "vehiclePrefix": { "type": "string" },
+              "technicianName": { "type": "string" },
+              "description": { "type": "string" },
+              "status": { "type": "string" },
+              "statusColor": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

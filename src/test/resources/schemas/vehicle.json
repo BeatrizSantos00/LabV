@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["id", "prefix", "model", "brand", "status", "fuelType", "type", "km", "modelId", "tipoCnhNecessaria", "kmTrocaOleo"],
+  "properties": {
+    "id": { "type": "integer" },
+    "prefix": { "type": "string" },
+    "model": { "type": "string" },
+    "brand": { "type": "string" },
+    "status": { "enum": ["DISPONIVEL", "MANUTENCAO", "EM_USO", "DESATIVADA"] },
+    "fuelType": { "enum": ["GASOLINA", "ETANOL", "DIESEL", "GNV", "FLEX"] },
+    "type": { "enum": ["UTILITARIO", "PASSEIO"] },
+    "km": { "type": "number" },
+    "modelId": { "type": "integer" },
+    "tipoCnhNecessaria": { "enum": ["A", "B", "C", "D", "E"] },
+    "kmTrocaOleo": { "type": ["number", "null"] }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["id", "modelName", "brandName"],
+  "properties": {
+    "id": { "type": "integer" },
+    "modelName": { "type": "string" },
+    "brandName": { "type": "string" }
+  }
+}
