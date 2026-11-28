@@ -163,8 +163,9 @@ class ServiceOrderApiIT extends AbstractE2ETest {
         String[] lines = response.asString().split("\n");
         assertThat(lines[0]).startsWith("vehicle,service_type,justification");
         assertThat(lines).hasSize(2);
-        assertThat(lines[1]).startsWith("US01,AUDITORIA,Audit visit,Requester,Taubaté,");
-        assertThat(lines[1]).endsWith(",40,240,NF-100");
+        assertThat(lines[1]).isEqualTo(
+                "US01,AUDITORIA,Audit visit,Requester,Taubaté,100.00,150.00,"
+                        + "2026-04-02T08:00,2026-04-02T18:00,40.00,240.00,NF-100");
     }
 
     // ------------------------------------------------------------------ alternative flows

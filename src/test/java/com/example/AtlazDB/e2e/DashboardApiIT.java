@@ -97,10 +97,14 @@ class DashboardApiIT extends AbstractE2ETest {
     void shouldShowACompletedServiceOrderAsDone() {
         long userId = createTechnician();
         long vehicleId = createVehicle(createModel(), "US01");
-        Map<String, Object> order = completedOrderBody(userId, vehicleId, 150);
-        order.put("departureDate", todayAtNoon());
-        order.put("returnDate", todayAtNoon());
-        api().body(order).when().post(SERVICE_ORDERS).then().statusCode(200);
+        Map<String, Object> open = orderBody(userId, vehicleId);
+        open.put("departureDate", todayAtNoon());
+        long orderId = api().body(open).when().post(SERVICE_ORDERS)
+                .then().statusCode(200).extract().jsonPath().getLong("id");
+        Map<String, Object> closing = completedOrderBody(userId, vehicleId, 150);
+        closing.put("departureDate", todayAtNoon());
+        closing.put("returnDate", todayAtNoon());
+        api().body(closing).when().put(SERVICE_ORDERS + BY_ID, orderId).then().statusCode(200);
 
         JsonPath json = dashboard();
 
