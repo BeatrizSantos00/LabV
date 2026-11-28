@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.nullValue;
 
 import java.util.List;
 import java.util.Map;
@@ -81,7 +82,7 @@ class OperationalFlowIT extends AbstractE2ETest {
     }
 
     @Test
-    void shouldAllowDeletingRecordsInTheRightOrder() {
+    void shouldKeepTheRefuelingWhenItsServiceOrderIsDeletedAndThenDeleteTheOtherRecords() {
         long userId = createTechnician();
         long modelId = createModel();
         long vehicleId = createVehicle(modelId, "US01");
@@ -89,9 +90,14 @@ class OperationalFlowIT extends AbstractE2ETest {
         long orderId = createCompletedOrder(userId, vehicleId, 300);
         long refuelingId = createRefueling(userId, vehicleId, cityId, orderId);
 
-        api().when().delete(SERVICE_ORDERS + BY_ID, orderId).then().statusCode(409);
-        api().when().delete(REFUELINGS + BY_ID, refuelingId).then().statusCode(200);
+        // the refueling only references the service order, so it survives without it
         api().when().delete(SERVICE_ORDERS + BY_ID, orderId).then().statusCode(200);
+        api().when().get(REFUELINGS + BY_ID, refuelingId)
+                .then().statusCode(200)
+                .body("serviceOrder", nullValue());
+
+        // the remaining records are removed from the leaves to the roots
+        api().when().delete(REFUELINGS + BY_ID, refuelingId).then().statusCode(200);
         api().when().delete(VEHICLES + BY_ID, vehicleId).then().statusCode(204);
         api().when().delete(MODELS + BY_ID, modelId).then().statusCode(200);
         api().when().delete(CITIES + BY_ID, cityId).then().statusCode(200);
